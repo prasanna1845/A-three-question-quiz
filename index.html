@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0ff;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .quiz-box {
+            background: white;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #304ffe;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #304ffe;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1729a5;
+        }
+
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h1>My Quiz Website</h1>
+
+    <h3 id="question">Question</h3>
+
+    <div id="choices"></div>
+
+    <p id="result"></p>
+
+    <button id="next" onclick="nextQuestion()">
+        Next Question
+    </button>
+</div>
+
+<script>
+const questions = [
+    {
+        text: "Which tag is a heading?",
+        choices: ["h1", "p", "div"],
+        answer: 0
+    },
+    {
+        text: "Which language styles a page?",
+        choices: ["SQL", "CSS", "C++"],
+        answer: 1
+    },
+    {
+        text: "How many days in a week?",
+        choices: ["5", "7", "9"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+    answered = false;
+
+    document.getElementById("result").textContent = "";
+    document.getElementById("question").textContent =
+        questions[current].text;
+
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    questions[current].choices.forEach((choice, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+
+        btn.onclick = function() {
+            if (answered) return;
+
+            answered = true;
+
+            if (index === questions[current].answer) {
+                score++;
+                document.getElementById("result").textContent =
+                    "Correct Answer!";
+            } else {
+                document.getElementById("result").textContent =
+                    "Wrong Answer!";
+            }
+        };
+
+        choices.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    if (!answered) {
+        document.getElementById("result").textContent =
+            "Please select an answer!";
+        return;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            "<h1>Quiz Completed!</h1>" +
+            "<h2>Your Score: " + score + "/3</h2>" +
+            "<button onclick='location.reload()'>Play Again</button>";
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
